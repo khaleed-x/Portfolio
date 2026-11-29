@@ -9,6 +9,7 @@ import { NotFoundPage } from '@/pages/NotFoundPage'
 import { AdminPage } from '@/features/admin'
 import {PrivacyPage} from '@/pages/PrivacyPage'
 import { AboutPage } from '@/pages/AboutPage'
+import { GalleryPage } from '@/pages/GalleryPage'
 
 
 
@@ -22,6 +23,7 @@ export const router = createBrowserRouter([
       { path: 'projects/:slug', element: <ProjectDetailPage /> },
       { path: 'blog', element: <BlogPage /> },
       { path: 'about', element: <AboutPage /> },
+      { path: 'gallery', element: <GalleryPage /> },
       { path: 'blog/:slug', element: <BlogPostPage /> },
       { path: 'privacy', element: <PrivacyPage /> },
       { path: '*', element: <NotFoundPage /> },
