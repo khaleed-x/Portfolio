@@ -17,7 +17,7 @@ export function Navbar() {
   const navigate = useNavigate()
   const onHome = pathname === '/'
   const activeSection = useActiveSection(sections, onHome)
-  const activeKey = onHome ? activeSection : pathname.startsWith('/blog') ? 'blog' : pathname.startsWith('/about') ? 'about' : ''
+  const activeKey = onHome ? activeSection : pathname.startsWith('/blog') ? 'blog' : pathname.startsWith('/about') ? 'about' : pathname.startsWith('/gallery') ? 'gallery' : ''
   const { scrolled, progress } = useScrollState()
 
   const listRef = useRef<HTMLDivElement>(null)
