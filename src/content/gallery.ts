@@ -1,7 +1,7 @@
-export type GalleryGroup = 'work' | 'life'
+export type GalleryGroup = 'work' | 'tailoring' | 'personal'
 
 export interface GalleryItem {
-  /** File inside /public/gallery, e.g. "/gallery/nacos-award.jpg" */
+  /** File inside /public/gallery, e.g. "/gallery/devfest.jpg" */
   src: string
   alt: string
   caption: string
@@ -9,10 +9,8 @@ export interface GalleryItem {
 }
 
 /**
- * Add your photos here. The gallery section stays hidden while this list is empty.
- * Prepare images first (strip hidden location data, resize): see docs/gallery.md
- *
- * Example:
- * { src: '/gallery/nacos-award.jpg', alt: 'Receiving the NACOS certificate', caption: 'NACOS TPi Chapter, 2025', group: 'work' },
+ * Add approved, optimized photographs here.
+ * Keep original photos outside the repository and remove EXIF/GPS metadata
+ * from public copies before adding them. See docs/gallery.md.
  */
 export const gallery: GalleryItem[] = []
