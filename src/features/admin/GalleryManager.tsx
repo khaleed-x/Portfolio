@@ -12,6 +12,7 @@ const labels: Record<GalleryGroup, string> = {
 
 export function GalleryManager() {
   const [items, setItems] = useState<AdminGalleryItem[] | null>(null)
+  const [loading, setLoading] = useState(true)
   const [alt, setAlt] = useState('')
   const [caption, setCaption] = useState('')
   const [group, setGroup] = useState<GalleryGroup>('work')
@@ -24,7 +25,16 @@ export function GalleryManager() {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const refresh = useCallback(async () => {
-    try { setItems(await listGallery()) } catch (e) { setError((e as Error).message) }
+    setLoading(true)
+    setError('')
+    try {
+      setItems(await listGallery())
+    } catch (e) {
+      setItems(null)
+      setError((e as Error).message)
+    } finally {
+      setLoading(false)
+    }
   }, [])
   useEffect(() => { void refresh() }, [refresh])
 
@@ -120,7 +130,7 @@ export function GalleryManager() {
       </section>}
 
       <section className="ad-card">
-        <div className="ad-card-head"><div><h3>Current gallery</h3><p className="ad-muted">{items ? `${items.length} pictures · newest uploads first` : 'Loading gallery…'}</p></div><button className="ad-chip-btn" type="button" onClick={() => void refresh()}>Refresh</button></div>
+        <div className="ad-card-head"><div><h3>Current gallery</h3><p className="ad-muted">{loading ? 'Loading gallery…' : items ? `${items.length} pictures · newest uploads first` : 'Gallery could not be loaded'}</p></div><button className="ad-chip-btn" type="button" onClick={() => void refresh()}>Refresh</button></div>
         <div className="gallery-admin-list">
           {items?.map((item) => <article className="gallery-admin-item" key={item.id}>
             <img src={item.src} alt="" loading="lazy" />
@@ -129,6 +139,8 @@ export function GalleryManager() {
               <button className="ad-chip-btn gallery-delete" type="button" disabled={busy} onClick={() => void remove(item)}>Remove</button>
             </div></div>
           </article>)}
+          {loading && <p className="ad-muted">Connecting to the gallery content store…</p>}
+          {!loading && items === null && <p className="ad-muted">The gallery could not be retrieved. Use Refresh to try again, or check the GitHub connection on the System page.</p>}
           {items?.length === 0 && <p className="ad-muted">No pictures yet. Upload your first one above.</p>}
         </div>
       </section>

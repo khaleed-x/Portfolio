@@ -27,7 +27,7 @@ export async function GET(req: Request) {
     const items = (await readItems()).sort((a, b) => Date.parse(b.uploadedAt) - Date.parse(a.uploadedAt))
     return json({ items })
   } catch (error) {
-    return json({ error: (error as Error).message }, 502)
+    return json({ error: `Unable to load gallery content from GitHub: ${(error as Error).message}` }, 502)
   }
 }
 

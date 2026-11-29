@@ -61,8 +61,9 @@ function Lightbox({ items, index, onIndex, onClose }: LightboxProps) {
   )
 }
 
-export function Gallery({ grouped = true }: { grouped?: boolean }) {
+export function Gallery({ grouped = true, limit, showGroupHeadings = true }: { grouped?: boolean; limit?: number; showGroupHeadings?: boolean }) {
   const [open, setOpen] = useState<{ items: typeof gallery; index: number } | null>(null)
+  const visibleItems = typeof limit === 'number' ? gallery.slice(0, limit) : gallery
 
   if (gallery.length === 0) return null
 
@@ -70,9 +71,19 @@ export function Gallery({ grouped = true }: { grouped?: boolean }) {
     <>
       {!grouped ? (
         <section className="gal-section" aria-label="All gallery pictures">
+          {showGroupHeadings && (
+            <div className="gal-category-headings">
+              {sections.map((section) => (
+                <div className="gal-heading" key={section.id}>
+                  <p className="gal-eyebrow">{section.eyebrow}</p>
+                  <h3>{section.title} <em>{section.emphasis}</em></h3>
+                </div>
+              ))}
+            </div>
+          )}
           <div className="gal">
-            {gallery.map((item, index) => (
-              <button key={item.id} className="gal-item" onClick={() => setOpen({ items: gallery, index })} aria-label={`Open: ${item.caption}`}>
+            {visibleItems.map((item, index) => (
+              <button key={item.id} className="gal-item" onClick={() => setOpen({ items: visibleItems, index })} aria-label={`Open: ${item.caption}`}>
                 <img src={item.src} alt={item.alt} loading="lazy" />
                 <span>{item.caption}</span>
               </button>

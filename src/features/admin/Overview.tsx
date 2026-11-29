@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { AreaChart, Donut } from './charts'
 import { change, countryName, flag, greeting, nf, timeAgo } from './format'
 import { useHealth, usePostMeta, useStats } from './hooks'
@@ -15,8 +14,7 @@ function Kpi({ label, value, delta, sub }: { label: string; value: string; delta
 }
 
 export function Overview({ user, onTab, onEdit }: { user: string; onTab: (t: Tab) => void; onEdit: (slug: string) => void }) {
-  const [days, setDays] = useState(7)
-  const { stats, error, loading } = useStats(days)
+  const { stats, error, loading } = useStats(1)
   const { posts } = usePostMeta()
   const { checks } = useHealth()
   const redisDown = checks?.find((c) => c.key === 'redis' && !c.ok)
@@ -45,10 +43,7 @@ export function Overview({ user, onTab, onEdit }: { user: string; onTab: (t: Tab
       <div className="ad-split">
         <section className="ad-card">
           <div className="ad-card-head">
-            <h3>Views</h3>
-            <div className="ad-chips">
-              {[7, 30].map((d) => <button key={d} className={days === d ? 'on' : ''} onClick={() => setDays(d)}>{d}d</button>)}
-            </div>
+            <h3>Today’s views</h3>
           </div>
           {stats ? <AreaChart points={stats.daily.map((d) => d.n)} labels={stats.daily.map((d) => d.d.slice(5))} /> : <div className={`ad-skel ${loading ? '' : 'still'}`} />}
         </section>

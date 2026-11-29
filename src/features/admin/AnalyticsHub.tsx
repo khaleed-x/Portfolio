@@ -4,13 +4,13 @@ import { change, countryName, flag, nf, timeAgo } from './format'
 import { useStats } from './hooks'
 
 export function AnalyticsHub() {
-  const [days, setDays] = useState(30)
+  const [days, setDays] = useState(1)
   const { stats, error, loading } = useStats(days)
 
   return (
     <div className="ad-stack">
       <div className="ad-chips big">
-        {[7, 30, 90].map((d) => <button key={d} className={days === d ? 'on' : ''} onClick={() => setDays(d)}>Last {d} days</button>)}
+        {[1, 7, 30, 90].map((d) => <button key={d} className={days === d ? 'on' : ''} onClick={() => setDays(d)}>{d === 1 ? 'Today' : `Last ${d} days`}</button>)}
       </div>
 
       {error && <div className="ad-alert"><b>Could not load analytics.</b> {error === 'Redis is not configured' ? 'The visit log database is not connected. Open the System page.' : error}</div>}
@@ -19,7 +19,7 @@ export function AnalyticsHub() {
         <>
           <div className="ad-kpis three">
             <div className="ad-card ad-kpi"><span className="ad-label">Page views</span><strong>{nf.format(stats.total)}</strong><span className={`ad-delta ${change(stats.total, stats.prev.total).dir}`}>{change(stats.total, stats.prev.total).text} <em>vs previous</em></span></div>
-            <div className="ad-card ad-kpi"><span className="ad-label">Daily visitors</span><strong>{nf.format(stats.unique)}</strong><span className="ad-muted">Resets each day</span></div>
+            <div className="ad-card ad-kpi"><span className="ad-label">{days === 1 ? 'Visitors today' : 'Visitors'}</span><strong>{nf.format(stats.unique)}</strong><span className="ad-muted">{days === 1 ? 'Current day' : 'Unique in selected period'}</span></div>
             <div className="ad-card ad-kpi"><span className="ad-label">Views per day</span><strong>{(stats.total / Math.max(1, days)).toFixed(1)}</strong><span className="ad-muted">average</span></div>
           </div>
 

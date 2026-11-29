@@ -97,7 +97,8 @@ export async function getDeployState(sha: string): Promise<DeployState> {
 }
 
 export async function getStats(days: number): Promise<Stats> {
-  const res = await fetch(`/api/analytics?days=${days}`)
+  const offset = new Date().getTimezoneOffset()
+  const res = await fetch(`/api/analytics?days=${days}&offset=${offset}`)
   if (!res.ok) return fail(res)
   return res.json()
 }

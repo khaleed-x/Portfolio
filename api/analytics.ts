@@ -14,6 +14,7 @@ interface Visit {
   src: string
 }
 
+const DAY = 86_400_000
 const tally = (items: string[], limit = 8): [string, number][] => {
   const map = new Map<string, number>()
   for (const i of items) if (i) map.set(i, (map.get(i) ?? 0) + 1)
@@ -22,19 +23,31 @@ const tally = (items: string[], limit = 8): [string, number][] => {
 
 export async function GET(req: Request) {
   if (!(await requireAdmin(req))) return json({ error: 'Unauthorised' }, 401)
-  const days = Math.min(90, Math.max(1, Number(new URL(req.url).searchParams.get('days')) || 30))
+  const params = new URL(req.url).searchParams
+  const days = Math.min(90, Math.max(1, Number(params.get('days')) || 30))
+  // getTimezoneOffset is UTC minus local time; shift timestamps to the admin's
+  // local calendar before finding midnight and formatting daily buckets.
+  const offset = Math.min(840, Math.max(-840, Number(params.get('offset')) || 0))
   try {
-    const since = Date.now() - days * 86_400_000
-    const raw = await redis<string[]>('ZRANGEBYSCORE', 'visits', since, '+inf', 'LIMIT', 0, 5000)
+    const now = Date.now()
+    const localNow = new Date(now - offset * 60_000)
+    localNow.setUTCHours(0, 0, 0, 0)
+    const todayStart = localNow.getTime() + offset * 60_000
+    const since = todayStart - (days - 1) * DAY
+    const previousSince = since - days * DAY
+    const raw = await redis<string[]>('ZRANGEBYSCORE', 'visits', since, now, 'LIMIT', 0, 5000)
     const visits = raw.map((s) => JSON.parse(s) as Visit)
-    const prevRaw = await redis<string[]>('ZRANGEBYSCORE', 'visits', since - days * 86_400_000, `(${since}`, 'LIMIT', 0, 5000)
+    const prevRaw = await redis<string[]>('ZRANGEBYSCORE', 'visits', previousSince, `(${since}`, 'LIMIT', 0, 5000)
     const prevVisits = prevRaw.map((s) => JSON.parse(s) as Visit)
 
     const perDay = new Map<string, number>()
-    for (let i = days - 1; i >= 0; i--) perDay.set(new Date(Date.now() - i * 86_400_000).toISOString().slice(0, 10), 0)
+    for (let i = days - 1; i >= 0; i--) {
+      const date = new Date(todayStart - i * DAY - offset * 60_000).toISOString().slice(0, 10)
+      perDay.set(date, 0)
+    }
     for (const v of visits) {
-      const d = new Date(v.t).toISOString().slice(0, 10)
-      if (perDay.has(d)) perDay.set(d, (perDay.get(d) ?? 0) + 1)
+      const date = new Date(v.t - offset * 60_000).toISOString().slice(0, 10)
+      if (perDay.has(date)) perDay.set(date, (perDay.get(date) ?? 0) + 1)
     }
 
     return json({
