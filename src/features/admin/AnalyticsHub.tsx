@@ -4,7 +4,7 @@ import { change, countryName, flag, nf, timeAgo } from './format'
 import { useStats } from './hooks'
 
 export function AnalyticsHub() {
-  const [days, setDays] = useState(30)
+  const [days, setDays] = useState(1)
   const { stats, error, loading } = useStats(days)
 
   return (
