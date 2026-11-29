@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, type TouchEvent as ReactTouchEvent } from 'react'
 import { gallery, type GalleryGroup } from '@/content/gallery'
 
-type Filter = GalleryGroup | 'all'
-const labels: Record<Filter, string> = { all: 'All', work: 'Work', life: 'Life' }
+const sections: { id: GalleryGroup; eyebrow: string; title: string; emphasis: string }[] = [
+  { id: 'work', eyebrow: '// Work', title: 'Engineering', emphasis: 'journey' },
+  { id: 'tailoring', eyebrow: '// Life', title: 'Tailoring &', emphasis: 'creativity' },
+  { id: 'personal', eyebrow: '// Life', title: 'Personal', emphasis: 'moments' },
+]
 
 interface LightboxProps {
   items: typeof gallery
@@ -59,31 +62,46 @@ function Lightbox({ items, index, onIndex, onClose }: LightboxProps) {
 }
 
 export function Gallery() {
-  const [filter, setFilter] = useState<Filter>('all')
-  const [open, setOpen] = useState<number | null>(null)
+  const [open, setOpen] = useState<{ group: GalleryGroup; index: number } | null>(null)
 
   if (gallery.length === 0) return null
-  const groups = [...new Set(gallery.map((g) => g.group))]
-  const items = filter === 'all' ? gallery : gallery.filter((g) => g.group === filter)
 
   return (
     <>
-      {groups.length > 1 && (
-        <div className="gal-filter">
-          {(['all', ...groups] as Filter[]).map((f) => (
-            <button key={f} className={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>{labels[f]}</button>
-          ))}
-        </div>
+      {sections.map((section) => {
+        const items = gallery.filter((item) => item.group === section.id)
+        if (items.length === 0) return null
+
+        return (
+          <section className="gal-section" key={section.id} aria-labelledby={`gallery-${section.id}`}>
+            <div className="gal-heading">
+              <p className="gal-eyebrow">{section.eyebrow}</p>
+              <h3 id={`gallery-${section.id}`}>{section.title} <em>{section.emphasis}</em></h3>
+            </div>
+            <div className="gal">
+              {items.map((item, index) => (
+                <button
+                  key={item.src}
+                  className="gal-item"
+                  onClick={() => setOpen({ group: section.id, index })}
+                  aria-label={`Open: ${item.caption}`}
+                >
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                  <span>{item.caption}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        )
+      })}
+      {open !== null && (
+        <Lightbox
+          items={gallery.filter((item) => item.group === open.group)}
+          index={open.index}
+          onIndex={(index) => setOpen((current) => current ? { ...current, index } : null)}
+          onClose={() => setOpen(null)}
+        />
       )}
-      <div className="gal">
-        {items.map((g, i) => (
-          <button key={g.src} className="gal-item" onClick={() => setOpen(i)} aria-label={`Open: ${g.caption}`}>
-            <img src={g.src} alt={g.alt} loading="lazy" />
-            <span>{g.caption}</span>
-          </button>
-        ))}
-      </div>
-      {open !== null && <Lightbox items={items} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
     </>
   )
 }
