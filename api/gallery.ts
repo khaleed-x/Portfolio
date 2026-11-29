@@ -93,6 +93,7 @@ export async function DELETE(req: Request) {
     const items = await readItems()
     const target = items.find((item) => item.id === body.id)
     if (!target) return json({ error: 'Gallery picture not found.' }, 404)
+    if (!/^\\/gallery\\/[A-Za-z0-9-]+\\.jpg$/.test(target.src)) return json({ error: 'Invalid gallery image path.' }, 400)
     const sha = await commitFiles(
       [{ path: DATA, content: JSON.stringify(items.filter((item) => item.id !== body.id), null, 2) + '\n', encoding: 'utf-8' }],
       `Remove gallery image: ${target.caption.slice(0, 60)}`,
