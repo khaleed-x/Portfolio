@@ -93,7 +93,7 @@ export async function DELETE(req: Request) {
     const items = await readItems()
     const target = items.find((item) => item.id === body.id)
     if (!target) return json({ error: 'Gallery picture not found.' }, 404)
-    const sha = await saveItems(items.filter((item) => item.id !== body.id), `Remove gallery entry: ${target.caption.slice(0, 60)}`)
+    const sha = await commitFiles(\n      [{ path: DATA, content: JSON.stringify(items.filter((item) => item.id !== body.id), null, 2) + '\\n', encoding: 'utf-8' }],\n      `Remove gallery image: ${target.caption.slice(0, 60)}`,\n      [`public${target.src}`],\n    )
     return json({ sha, id: body.id })
   } catch (error) { return json({ error: (error as Error).message }, 502) }
 }
