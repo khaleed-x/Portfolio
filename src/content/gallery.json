@@ -1,0 +1,170 @@
+[
+  {
+    "id": "devfest-event",
+    "src": "/gallery/devfest-event.jpg",
+    "alt": "Attending a DevFest technology community event",
+    "caption": "A moment from DevFest.",
+    "group": "work",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "softcodtech-classroom",
+    "src": "/gallery/softcodtech-classroom.jpg",
+    "alt": "A classroom setting during the SoftCodTech learning experience",
+    "caption": "Learning and growing with SoftCodTech.",
+    "group": "work",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "softcodtech-group-outdoors",
+    "src": "/gallery/softcodtech-group-outdoors.jpg",
+    "alt": "Group photograph with fellow SoftCodTech participants",
+    "caption": "The people who made the learning journey memorable.",
+    "group": "work",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "tech-community-moment",
+    "src": "/gallery/tech-community-moment.jpg",
+    "alt": "A moment spent with the technology community",
+    "caption": "Connecting with the wider tech community.",
+    "group": "work",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "nacos-certificate",
+    "src": "/gallery/nacos-certificate.jpg",
+    "alt": "Certificate recognising participation in NACOS activities",
+    "caption": "A milestone from my NACOS journey.",
+    "group": "work",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "softcodtech-certificate",
+    "src": "/gallery/softcodtech-certificate.jpg",
+    "alt": "SoftCodTech certificate of completion",
+    "caption": "A milestone from my SoftCodTech experience.",
+    "group": "work",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "coding-at-home",
+    "src": "/gallery/coding-at-home.jpg",
+    "alt": "Working on code at a desk at home",
+    "caption": "A familiar scene: building and learning from home.",
+    "group": "work",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "coding-room-selfie",
+    "src": "/gallery/coding-room-selfie.jpg",
+    "alt": "A selfie in a room used for coding and learning",
+    "caption": "A snapshot from my coding days.",
+    "group": "work",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "black-tailored-garment",
+    "src": "/gallery/black-tailored-garment.jpg",
+    "alt": "Black tailored garment with patterned decorative details",
+    "caption": "A finished piece, made with care.",
+    "group": "tailoring",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "grey-tailored-trousers",
+    "src": "/gallery/grey-tailored-trousers.jpg",
+    "alt": "Grey tailored shirt and trousers",
+    "caption": "A tailored look in grey.",
+    "group": "tailoring",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "light-blue-shirt-in-progress",
+    "src": "/gallery/light-blue-shirt-in-progress.jpg",
+    "alt": "Light-blue garment being worked on at the sewing machine",
+    "caption": "The making process, one stitch at a time.",
+    "group": "tailoring",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "brown-tailoring-work",
+    "src": "/gallery/brown-tailoring-work.jpg",
+    "alt": "Brown tailored garment with decorative detailing",
+    "caption": "Working through the details of a brown piece.",
+    "group": "tailoring",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "fabric-work-in-progress",
+    "src": "/gallery/fabric-work-in-progress.jpg",
+    "alt": "Fabric laid out during a tailoring project",
+    "caption": "Preparing materials for the next creation.",
+    "group": "tailoring",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "tailoring-detail",
+    "src": "/gallery/tailoring-detail.jpg",
+    "alt": "Close-up detail from a tailoring project",
+    "caption": "A closer look at the craft and finishing.",
+    "group": "tailoring",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "tailoring-fabric-package",
+    "src": "/gallery/tailoring-fabric-package.jpg",
+    "alt": "Packaged fabric and materials for tailoring",
+    "caption": "Materials ready for a future project.",
+    "group": "tailoring",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "formal-portrait",
+    "src": "/gallery/formal-portrait.jpg",
+    "alt": "Formal portrait wearing a black suit",
+    "caption": "A formal portrait.",
+    "group": "personal",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "fashion-store-selfie",
+    "src": "/gallery/fashion-store-selfie.jpg",
+    "alt": "Mirror selfie inside a fashion store",
+    "caption": "A little time spent around fashion and style.",
+    "group": "personal",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "eid-navy",
+    "src": "/gallery/eid-navy.jpg",
+    "alt": "Group photograph in traditional outfits for Eid 2026",
+    "caption": "Eid 2026.",
+    "group": "personal",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "sisters-wedding-burgundy",
+    "src": "/gallery/sisters-wedding-burgundy.jpg",
+    "alt": "Group photograph in traditional outfits at a family wedding",
+    "caption": "My sister's wedding, September 2025.",
+    "group": "personal",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "eid-pink",
+    "src": "/gallery/eid-pink.jpg",
+    "alt": "Group photograph in traditional outfits for Eid 2025",
+    "caption": "Eid 2025.",
+    "group": "personal",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  },
+  {
+    "id": "outdoor-personal-moment",
+    "src": "/gallery/outdoor-personal-moment.jpg",
+    "alt": "Outdoor personal photograph with friends",
+    "caption": "A moment outdoors with good company.",
+    "group": "personal",
+    "uploadedAt": "2026-11-29T00:00:00.000Z"
+  }
+]
