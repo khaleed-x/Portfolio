@@ -40,6 +40,7 @@ export function GalleryManager() {
     setBusy(true)
     try {
       const blob = await compressImage(file, { width: 1800, maxBytes: 700_000 })
+      if (blob.size > 700_000) throw new Error('This image is too large after compression. Please choose a smaller image.')
       const base64 = await blobToBase64(blob)
       const result = await uploadGalleryItem({ alt: alt.trim(), caption: caption.trim(), group, base64 })
       setPublished({ sha: result.sha, caption: result.item.caption })
