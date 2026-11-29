@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { getMe, logout } from './api'
 import { AnalyticsHub } from './AnalyticsHub'
+import { GalleryManager } from './GalleryManager'
 import { Icon } from './icons'
 import { LinkBuilder } from './LinkBuilder'
 import { Overview } from './Overview'
@@ -13,6 +14,7 @@ import { SystemPage } from './SystemPage'
 const titles: Record<Tab, [string, string]> = {
   overview: ['Overview', 'How your site is doing'],
   posts: ['Posts', 'Write, edit and publish'],
+  gallery: ['Gallery', 'Upload and organise your pictures'],
   analytics: ['Analytics', 'Who is reading what'],
   links: ['Links', 'Share and track'],
   system: ['System', 'Connections and health'],
@@ -93,6 +95,8 @@ export function AdminPage() {
         <Overview user={user} onTab={go} onEdit={(slug) => setEditing({ slug })} />
       ) : tab === 'posts' ? (
         <PostsPage onEdit={(slug) => setEditing({ slug })} />
+      ) : tab === 'gallery' ? (
+        <GalleryManager />
       ) : tab === 'analytics' ? (
         <AnalyticsHub />
       ) : tab === 'links' ? (
