@@ -34,3 +34,10 @@ Open `https://api.github.com/users/khaleed-x` and copy the `"id"` number.
 - The server only writes `src/content/posts/<slug>.md` and `public/posts/<slug>/*.jpg`. Nothing else in the repo.
 - Never put these values in a `VITE_` variable, because those are public.
 - If the status light stays on "Publishing…", the post is probably still live. Check Vercel → Deployments.
+
+
+## Gallery management
+
+Open `/khalid/admin`, sign in with the configured GitHub account, then choose **Gallery**. Choose a photo, add a public caption and descriptive alt text, and select Engineering & work, Tailoring & creativity, or Personal moments. Uploads are resized and compressed in the browser, then the image and gallery metadata are committed together to the configured GitHub branch. Vercel deploys the change; the newest uploads appear first in their category on `/gallery` and the About page.
+
+Gallery uploads use the same GitHub Contents token and repository settings as blog publishing. No additional storage service or environment variable is required.

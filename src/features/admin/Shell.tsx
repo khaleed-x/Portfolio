@@ -2,12 +2,13 @@ import type { ReactNode } from 'react'
 import { Icon } from './icons'
 import { useTheme } from '@/app/theme-context'
 
-export type Tab = 'overview' | 'posts' | 'analytics' | 'links' | 'system'
+export type Tab = 'overview' | 'posts' | 'gallery' | 'analytics' | 'links' | 'system'
 
 export const nav: { tab: Tab; label: string; icon: string }[] = [
   
   { tab: 'overview', label: 'Overview', icon: 'home' },
   { tab: 'posts', label: 'Posts', icon: 'file' },
+  { tab: 'gallery', label: 'Gallery', icon: 'image' },
   { tab: 'analytics', label: 'Analytics', icon: 'chart' },
   { tab: 'links', label: 'Links', icon: 'link' },
   { tab: 'system', label: 'System', icon: 'pulse' },

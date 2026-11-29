@@ -21,3 +21,8 @@ The About page gallery is organized into three collections:
 5. Aim for roughly 400 KB or less per image where practical. Use WebP where your image workflow supports it.
 
 Only add photographs that are approved for public display. Avoid putting private certificate identifiers or other sensitive details in captions.
+
+
+## Uploading from the admin panel
+
+Gallery images can now be uploaded from `/khalid/admin` → **Gallery**. Select a picture, enter its caption and descriptive alt text, and choose one of the three collections. The browser resizes and compresses the image to JPEG before upload. The authenticated API commits the image and updated `src/content/gallery.json` together, then Vercel deploys the change. New images are ordered newest-first on the standalone `/gallery` page and within their collection on the About page.

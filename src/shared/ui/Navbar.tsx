@@ -6,7 +6,7 @@ import { useScrollState } from '@/shared/hooks/useScrollState'
 import { profile } from '@/content/profile'
 
 const sections = ['philosophy', 'services', 'projects', 'skills', 'experience',  'education', 'contact']
-const routes: Record<string, string> = { about: '/about', blog: '/blog' }
+const routes: Record<string, string> = { about: '/about', gallery: '/gallery', blog: '/blog' }
 
 const label = (s: string) => s[0].toUpperCase() + s.slice(1)
 
@@ -17,7 +17,7 @@ export function Navbar() {
   const navigate = useNavigate()
   const onHome = pathname === '/'
   const activeSection = useActiveSection(sections, onHome)
-  const activeKey = onHome ? activeSection : pathname.startsWith('/blog') ? 'blog' : pathname.startsWith('/about') ? 'about' : ''
+  const activeKey = onHome ? activeSection : pathname.startsWith('/blog') ? 'blog' : pathname.startsWith('/about') ? 'about' : pathname.startsWith('/gallery') ? 'gallery' : ''
   const { scrolled, progress } = useScrollState()
 
   const listRef = useRef<HTMLDivElement>(null)
@@ -53,7 +53,7 @@ export function Navbar() {
     else navigate({ pathname: '/', hash: id })
   }
 
-  const items = ['about', ...sections, 'blog']
+  const items = ['about', 'gallery', ...sections, 'blog']
 
   return (
     <>

@@ -61,14 +61,25 @@ function Lightbox({ items, index, onIndex, onClose }: LightboxProps) {
   )
 }
 
-export function Gallery() {
-  const [open, setOpen] = useState<{ group: GalleryGroup; index: number } | null>(null)
+export function Gallery({ grouped = true }: { grouped?: boolean }) {
+  const [open, setOpen] = useState<{ items: typeof gallery; index: number } | null>(null)
 
   if (gallery.length === 0) return null
 
   return (
     <>
-      {sections.map((section) => {
+      {!grouped ? (
+        <section className="gal-section" aria-label="All gallery pictures">
+          <div className="gal">
+            {gallery.map((item, index) => (
+              <button key={item.id} className="gal-item" onClick={() => setOpen({ items: gallery, index })} aria-label={`Open: ${item.caption}`}>
+                <img src={item.src} alt={item.alt} loading="lazy" />
+                <span>{item.caption}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      ) : sections.map((section) => {
         const items = gallery.filter((item) => item.group === section.id)
         if (items.length === 0) return null
 
@@ -83,7 +94,7 @@ export function Gallery() {
                 <button
                   key={item.src}
                   className="gal-item"
-                  onClick={() => setOpen({ group: section.id, index })}
+                  onClick={() => setOpen({ items, index })}
                   aria-label={`Open: ${item.caption}`}
                 >
                   <img src={item.src} alt={item.alt} loading="lazy" />
@@ -96,7 +107,7 @@ export function Gallery() {
       })}
       {open !== null && (
         <Lightbox
-          items={gallery.filter((item) => item.group === open.group)}
+          items={open.items}
           index={open.index}
           onIndex={(index) => setOpen((current) => current ? { ...current, index } : null)}
           onClose={() => setOpen(null)}
