@@ -10,6 +10,9 @@
 .gal-eyebrow { margin: 0 0 6px; color: var(--text-tertiary); font: 500 12px var(--font-mono); letter-spacing: .04em; }
 .gal-heading h3 { margin: 0; font: 600 clamp(21px, 3vw, 28px) var(--font-sans); color: var(--text-primary); }
 .gal-heading h3 em { color: var(--primary); font-style: normal; }
+.gal-category-headings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 3vw, 32px); margin: 28px 0 22px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+.gal-category-headings .gal-heading { min-width: 0; margin: 0; }
+.gal-category-headings .gal-heading h3 { font-size: clamp(16px, 2.2vw, 22px); }
 .gal { columns: 2 150px; column-gap: 10px; }
 .gal-item { position: relative; display: block; width: 100%; margin: 0 0 10px; padding: 0; border: none; border-radius: 12px; overflow: hidden; background: var(--surface); break-inside: avoid; cursor: zoom-in; }
 .gal-item img { display: block; width: 100%; height: auto; transition: transform .4s; }
@@ -26,6 +29,10 @@
 .lb-nav { top: 50%; transform: translateY(-50%); }
 .lb-nav.prev { left: 8px; } .lb-nav.next { right: 8px; }
 
+@media (max-width: 560px) {
+  .gal-category-headings { grid-template-columns: 1fr; gap: 16px; margin-top: 22px; }
+  .gal-category-headings .gal-heading h3 { font-size: 20px; }
+}
 @media (min-width: 760px) {
   .about-intro { grid-template-columns: 260px 1fr; gap: 40px; }
   .about-photo { width: 100%; margin: 0; }
