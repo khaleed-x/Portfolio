@@ -90,7 +90,7 @@ writeFileSync(join(dist, 'index.html'), page({ title: `${SITE_NAME} — Software
 write('blog', page({ title: `Blog · ${SITE_NAME}`, description: 'Notes and writing on backend engineering, architecture and .NET.', path: '/blog' }))
 urls.push('/blog')
 
-write('about', page({ title: `About · ${SITE_NAME}`, description: 'The story behind Khalid Oyekunle: his journey into software engineering, education, men's tailoring, and the experiences shaping his work and interests.', path: '/about' }))
+write('about', page({ title: `About · ${SITE_NAME}`, description: 'The story behind Khalid Oyekunle: his journey into software engineering, education, men’s tailoring, and the experiences shaping his work and interests.', path: '/about' }))
 urls.push('/about')
 
 // Posts
