@@ -34,7 +34,7 @@
 .ad-new span { display: none; }
 
 /* Bottom nav (mobile) */
-.ad-bottom { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
+.ad-bottom { display: grid; grid-template-columns: repeat(6, 1fr); background: var(--surface); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom); }
 .ad-bottom button { display: grid; justify-items: center; gap: 3px; padding: 9px 0 8px; border: none; background: none; color: var(--text-muted); font: 500 11px var(--font-sans); cursor: pointer; }
 .ad-bottom button.on { color: var(--primary); }
 
