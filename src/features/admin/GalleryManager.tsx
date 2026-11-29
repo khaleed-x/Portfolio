@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react'
 import { blobToBase64, compressImage } from '@/shared/lib/compressImage'
 import { DeployStatus } from './DeployStatus'
 import { Icon } from './icons'
@@ -22,8 +22,8 @@ export function GalleryManager() {
   const [published, setPublished] = useState<{ sha: string; caption: string } | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
 
-  const refresh = () => listGallery().then(setItems).catch((e: Error) => setError(e.message))
-  useEffect(() => { refresh() }, [])
+  const refresh = useCallback(() => listGallery().then(setItems).catch((e: Error) => setError(e.message)), [])
+  useEffect(() => { refresh() }, [refresh])
 
   useEffect(() => {
     if (!file) { setPreview(''); return }
@@ -32,7 +32,7 @@ export function GalleryManager() {
     return () => URL.revokeObjectURL(url)
   }, [file])
 
-  const submit = async (e: React.FormEvent) => {
+  const submit = async (e: FormEvent) => {
     e.preventDefault()
     if (!file) return setError('Choose a picture to upload.')
     if (!alt.trim() || !caption.trim()) return setError('Add both alt text and a caption.')
