@@ -25,17 +25,18 @@ export interface CommitFile {
   encoding: 'utf-8' | 'base64'
 }
 
-/** Writes several files in ONE commit, so only one deployment is triggered. */
-export async function commitFiles(files: CommitFile[], message: string): Promise<string> {
+/** Writes and/or removes several files in ONE commit, so only one deployment is triggered. */
+export async function commitFiles(files: CommitFile[], message: string, deletePaths: string[] = []): Promise<string> {
   const ref = await ok<{ object: { sha: string } }>(await gh(`/repos/${repo()}/git/ref/heads/${branch()}`))
   const base = await ok<{ tree: { sha: string } }>(await gh(`/repos/${repo()}/git/commits/${ref.object.sha}`))
-  const entries: { path: string; mode: string; type: string; sha: string }[] = []
+  const entries: { path: string; mode: string; type: string; sha: string | null }[] = []
   for (const f of files) {
     const blob = await ok<{ sha: string }>(
       await gh(`/repos/${repo()}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: f.content, encoding: f.encoding }) }),
     )
     entries.push({ path: f.path, mode: '100644', type: 'blob', sha: blob.sha })
   }
+  for (const path of deletePaths) entries.push({ path, mode: '100644', type: 'blob', sha: null })
   const tree = await ok<{ sha: string }>(
     await gh(`/repos/${repo()}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: base.tree.sha, tree: entries }) }),
   )
