@@ -1,5 +1,3 @@
-import type { DeployState } from './api'
-
 export type GalleryGroup = 'work' | 'tailoring' | 'personal'
 export interface AdminGalleryItem {
   id: string
