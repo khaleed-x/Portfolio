@@ -93,6 +93,9 @@ urls.push('/blog')
 write('about', page({ title: `About · ${SITE_NAME}`, description: 'The story behind Khalid Oyekunle: his journey into software engineering, education, men’s tailoring, and the experiences shaping his work and interests.', path: '/about' }))
 urls.push('/about')
 
+write('gallery', page({ title: `Gallery · ${SITE_NAME}`, description: 'A collection of engineering milestones, tailoring projects, creative work and personal moments.', path: '/gallery' }))
+urls.push('/gallery')
+
 // Posts
 const dir = 'src/content/posts'
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
