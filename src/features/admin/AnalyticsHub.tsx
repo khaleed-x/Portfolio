@@ -33,6 +33,10 @@ export function AnalyticsHub() {
             <section className="ad-card"><div className="ad-card-head"><h3>Traffic sources</h3></div><BarList rows={stats.sources} /></section>
             <section className="ad-card"><div className="ad-card-head"><h3>Countries</h3></div><BarList rows={stats.countries} label={(c) => `${flag(c)} ${countryName(c)}`} /></section>
             <section className="ad-card"><div className="ad-card-head"><h3>Devices</h3></div><Donut rows={stats.devices} /></section>
+            <section className="ad-card">
+              <div className="ad-card-head"><h3>Device models</h3></div>
+              {stats.models?.length ? <BarList rows={stats.models} /> : <p className="ad-muted">No model data yet. It appears for new visits from Android and iOS.</p>}
+            </section>
             <section className="ad-card"><div className="ad-card-head"><h3>Browsers</h3></div><BarList rows={stats.browsers} /></section>
           </div>
 
@@ -44,7 +48,7 @@ export function AnalyticsHub() {
                 <div className="ad-tr" key={`${v.t}-${i}`}>
                   <span className="ad-td page"><b>{v.p}</b></span>
                   <span className="ad-td">{flag(v.c)} {[v.ci, countryName(v.c)].filter(Boolean).join(', ')}</span>
-                  <span className="ad-td">{v.device} · {v.os} · {v.browser}</span>
+                  <span className="ad-td">{[v.dm || v.device, v.os, v.browser].join(' · ')}</span>
                   <span className="ad-td">{v.src || v.ref || 'direct'}</span>
                   <time className="ad-td">{timeAgo(v.t)}</time>
                 </div>
