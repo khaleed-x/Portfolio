@@ -13,23 +13,39 @@ function parseUA(ua: string) {
   return { device, os, browser }
 }
 
-/** Common Android model codes -> marketing names. Unknown codes are kept as reported. */
-const ANDROID_MODELS: Record<string, string> = {
-  'SM-S938B': 'Galaxy S25 Ultra',
-  'SM-S931B': 'Galaxy S25',
-  'SM-S928B': 'Galaxy S24 Ultra',
-  'SM-S921B': 'Galaxy S24',
-  'SM-S918B': 'Galaxy S23 Ultra',
-  'SM-S911B': 'Galaxy S23',
-  'SM-S908B': 'Galaxy S22 Ultra',
-  'SM-S901B': 'Galaxy S22',
-  'SM-G991B': 'Galaxy S21',
-  'SM-A546B': 'Galaxy A54',
-  'SM-A346B': 'Galaxy A34',
-  'SM-A256B': 'Galaxy A25',
-  'SM-A155F': 'Galaxy A15',
-  'SM-F946B': 'Galaxy Z Fold5',
-  'SM-F731B': 'Galaxy Z Flip5',
+/**
+ * Samsung model codes -> marketing names. Keys exclude the trailing region/carrier
+ * letter (SM-S918B, SM-S918U and SM-S918U1 are all the same phone), so they match
+ * every regional variant. Unknown codes are kept as reported.
+ */
+const SAMSUNG_MODELS: Record<string, string> = {
+  'SM-S938': 'Galaxy S25 Ultra',
+  'SM-S936': 'Galaxy S25+',
+  'SM-S931': 'Galaxy S25',
+  'SM-S928': 'Galaxy S24 Ultra',
+  'SM-S926': 'Galaxy S24+',
+  'SM-S921': 'Galaxy S24',
+  'SM-S918': 'Galaxy S23 Ultra',
+  'SM-S916': 'Galaxy S23+',
+  'SM-S911': 'Galaxy S23',
+  'SM-S908': 'Galaxy S22 Ultra',
+  'SM-S906': 'Galaxy S22+',
+  'SM-S901': 'Galaxy S22',
+  'SM-G998': 'Galaxy S21 Ultra',
+  'SM-G996': 'Galaxy S21+',
+  'SM-G991': 'Galaxy S21',
+  'SM-A546': 'Galaxy A54',
+  'SM-A346': 'Galaxy A34',
+  'SM-A256': 'Galaxy A25',
+  'SM-A155': 'Galaxy A15',
+  'SM-F946': 'Galaxy Z Fold5',
+  'SM-F731': 'Galaxy Z Flip5',
+}
+
+function androidName(model: string): string {
+  const m = model.toUpperCase()
+  const base = /^(SM-[A-Z]\d{3,4})[A-Z]\d?$/.exec(m)?.[1]
+  return (base && SAMSUNG_MODELS[base]) || model
 }
 
 /** iOS never reveals the model, so this maps screen size to the models that share it. */
@@ -46,18 +62,22 @@ const IOS_SCREENS: Record<string, string> = {
   '430x932@3': 'iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus',
   '402x874@3': 'iPhone 16 Pro / 17 / 17 Pro',
   '440x956@3': 'iPhone 16 Pro Max / 17 Pro Max',
-  '768x1024@2': 'iPad / iPad mini',
+  '744x1133@2': 'iPad mini (6th gen+)',
+  '768x1024@2': 'iPad / iPad mini (up to 5th gen)',
   '810x1080@2': 'iPad (9th-10th gen)',
   '820x1180@2': 'iPad Air / iPad (10th gen)',
+  '834x1112@2': 'iPad Pro 10.5" / iPad Air (3rd gen)',
   '834x1194@2': 'iPad Pro 11"',
-  '1024x1366@2': 'iPad Pro 12.9"',
+  '834x1210@2': 'iPad Pro 11" (M4)',
+  '1024x1366@2': 'iPad Pro 12.9" / iPad Air 13"',
+  '1032x1376@2': 'iPad Pro 13" (M4)',
 }
 
 function deviceModel(os: string, model: unknown, screen: unknown): string {
   if (os === 'Android' && typeof model === 'string') {
     const m = model.trim().slice(0, 40)
     if (!/^[\w .+\-]+$/.test(m)) return ''
-    return ANDROID_MODELS[m.toUpperCase()] ?? m
+    return androidName(m)
   }
   if (os === 'iOS' && typeof screen === 'string' && /^\d{3,4}x\d{3,4}@\d(\.\d+)?$/.test(screen)) {
     return IOS_SCREENS[screen] ?? 'iPhone / iPad'
