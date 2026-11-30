@@ -13,6 +13,7 @@ export function PrivacyPage() {
           <li>The page visited and the time.</li>
           <li>Approximate location (country, region and city), worked out from your IP address by my host.</li>
           <li>Device type, operating system and browser.</li>
+          <li>The device model where your browser shares it (for example an Android phone model), or, on iPhone and iPad, a general model group worked out from your screen size.</li>
           <li>The website you came from, or the campaign tag on the link.</li>
           <li>A scrambled visitor code made from your IP address and browser. It changes every day and cannot be turned back into your IP address, so I can tell how many different visitors there were without knowing who they are.</li>
         </ul>

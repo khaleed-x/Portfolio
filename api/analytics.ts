@@ -8,6 +8,7 @@ interface Visit {
   c: string
   ci: string
   device: string
+  dm?: string
   os: string
   browser: string
   ref: string
@@ -60,6 +61,7 @@ export async function GET(req: Request) {
       countries: tally(visits.map((v) => v.c)),
       sources: tally(visits.map((v) => v.src || v.ref || 'direct')),
       devices: tally(visits.map((v) => v.device)),
+      models: tally(visits.map((v) => v.dm ?? '')),
       browsers: tally(visits.map((v) => v.browser)),
       daily: [...perDay.entries()].map(([d, n]) => ({ d, n })),
       recent: visits.slice(-50).reverse(),
