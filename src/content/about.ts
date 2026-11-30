@@ -51,7 +51,7 @@ export const story: StoryChapter[] = [
     title: "Discovering C# during SIWES",
     text: [
       "My SIWES industrial training at SoftcodTechNG in Ibadan gave me a more practical introduction to software development. The training exposed me to PHP for web development, C# for software development, and graphic design. Each area offered something different, but C# was the one that really stayed with me.",
-      "A big part of that was the way it was taught. The founder and CEO led the C# instruction, and the explanations helped me understand the concepts in a way that made me want to keep going. Even though PHP initially seemed like the simpler language, I found myself connecting more with C# because the teaching made the ideas clearer. That experience gave me a foundation and a language I wanted to explore beyond the training period.",
+      "A big part of that was the way it was taught. The founder and CEO (Mr Alade Abolaji Yusuf) led the C# instruction, and the explanations helped me understand the concepts in a way that made me want to keep going. Even though PHP initially seemed like the simpler language, I found myself connecting more with C# because the teaching made the ideas clearer. That experience gave me a foundation and a language I wanted to explore beyond the training period.",
     ],
   },
   {
