@@ -7,7 +7,7 @@ export function GalleryPage() {
   return (
     <section className="section page-top">
       <SectionHeader eyebrow="// Gallery" title="Moments &" emphasis="work" />
-      <Gallery grouped={false} />
+      <Gallery />
     </section>
   )
 }
