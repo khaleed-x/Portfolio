@@ -13,6 +13,58 @@ function parseUA(ua: string) {
   return { device, os, browser }
 }
 
+/** Common Android model codes -> marketing names. Unknown codes are kept as reported. */
+const ANDROID_MODELS: Record<string, string> = {
+  'SM-S938B': 'Galaxy S25 Ultra',
+  'SM-S931B': 'Galaxy S25',
+  'SM-S928B': 'Galaxy S24 Ultra',
+  'SM-S921B': 'Galaxy S24',
+  'SM-S918B': 'Galaxy S23 Ultra',
+  'SM-S911B': 'Galaxy S23',
+  'SM-S908B': 'Galaxy S22 Ultra',
+  'SM-S901B': 'Galaxy S22',
+  'SM-G991B': 'Galaxy S21',
+  'SM-A546B': 'Galaxy A54',
+  'SM-A346B': 'Galaxy A34',
+  'SM-A256B': 'Galaxy A25',
+  'SM-A155F': 'Galaxy A15',
+  'SM-F946B': 'Galaxy Z Fold5',
+  'SM-F731B': 'Galaxy Z Flip5',
+}
+
+/** iOS never reveals the model, so this maps screen size to the models that share it. */
+const IOS_SCREENS: Record<string, string> = {
+  '320x568@2': 'iPhone SE (1st gen) / 5s',
+  '375x667@2': 'iPhone 6 / 7 / 8 / SE (2nd-3rd gen)',
+  '414x736@3': 'iPhone 6 / 7 / 8 Plus',
+  '375x812@3': 'iPhone X / XS / 11 Pro / 12 mini / 13 mini',
+  '414x896@2': 'iPhone XR / 11',
+  '414x896@3': 'iPhone XS Max / 11 Pro Max',
+  '390x844@3': 'iPhone 12 / 13 / 14',
+  '428x926@3': 'iPhone 12 / 13 / 14 Plus & Pro Max',
+  '393x852@3': 'iPhone 14 Pro / 15 / 15 Pro / 16',
+  '430x932@3': 'iPhone 14 Pro Max / 15 Plus / 15 Pro Max / 16 Plus',
+  '402x874@3': 'iPhone 16 Pro / 17 / 17 Pro',
+  '440x956@3': 'iPhone 16 Pro Max / 17 Pro Max',
+  '768x1024@2': 'iPad / iPad mini',
+  '810x1080@2': 'iPad (9th-10th gen)',
+  '820x1180@2': 'iPad Air / iPad (10th gen)',
+  '834x1194@2': 'iPad Pro 11"',
+  '1024x1366@2': 'iPad Pro 12.9"',
+}
+
+function deviceModel(os: string, model: unknown, screen: unknown): string {
+  if (os === 'Android' && typeof model === 'string') {
+    const m = model.trim().slice(0, 40)
+    if (!/^[\w .+\-]+$/.test(m)) return ''
+    return ANDROID_MODELS[m.toUpperCase()] ?? m
+  }
+  if (os === 'iOS' && typeof screen === 'string' && /^\d{3,4}x\d{3,4}@\d(\.\d+)?$/.test(screen)) {
+    return IOS_SCREENS[screen] ?? 'iPhone / iPad'
+  }
+  return ''
+}
+
 /** One-way, daily-rotating visitor id. The raw IP is never stored. */
 async function scramble(ip: string, ua: string): Promise<string> {
   const key = await crypto.subtle.importKey('raw', enc.encode(process.env.SESSION_SECRET ?? ''), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'])
@@ -43,7 +95,7 @@ export async function POST(req: Request) {
     if (!ua || BOT.test(ua)) return done()
     if (await verify(getCookie(req, 'admin'))) return done() // don't count my own visits
 
-    const body = (await req.json()) as { path?: string; ref?: string; src?: string }
+    const body = (await req.json()) as { path?: string; ref?: string; src?: string; model?: string; screen?: string }
     const path = String(body.path ?? '')
     if (!/^\/[A-Za-z0-9/_\-.]{0,200}$/.test(path) || path.startsWith('/khalid') || path.startsWith('/api')) return done()
 
@@ -58,6 +110,7 @@ export async function POST(req: Request) {
     const ref = hostOf(body.ref)
     const src = typeof body.src === 'string' && /^[a-z0-9_-]{1,30}$/i.test(body.src) ? body.src.toLowerCase() : ''
     const t = Date.now()
+    const parsed = parseUA(ua)
     const entry = {
       t,
       p: path,
@@ -65,7 +118,8 @@ export async function POST(req: Request) {
       c: req.headers.get('x-vercel-ip-country') ?? '',
       rg: req.headers.get('x-vercel-ip-country-region') ?? '',
       ci: safeDecode(req.headers.get('x-vercel-ip-city')),
-      ...parseUA(ua),
+      ...parsed,
+      dm: deviceModel(parsed.os, body.model, body.screen),
       ref: ref === ownHost ? '' : ref,
       src,
     }
