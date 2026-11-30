@@ -7,6 +7,7 @@ export interface Visit {
   c: string
   ci: string
   device: string
+  dm?: string
   os: string
   browser: string
   ref: string
@@ -23,6 +24,7 @@ export interface Stats {
   countries: Row[]
   sources: Row[]
   devices: Row[]
+  models: Row[]
   browsers: Row[]
   daily: { d: string; n: number }[]
   recent: Visit[]
