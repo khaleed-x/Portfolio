@@ -1,5 +1,13 @@
 [
   {
+    "id": "3b6ef986-d4c0-4274-b6ac-249b5613381a",
+    "src": "/gallery/3b6ef986-d4c0-4274-b6ac-249b5613381a.jpg",
+    "alt": "Python",
+    "caption": "Python .py",
+    "group": "work",
+    "uploadedAt": "2026-12-01T05:34:49.914Z"
+  },
+  {
     "id": "e0520031-62f0-4310-b1c1-9c0eaab7f361",
     "src": "/gallery/e0520031-62f0-4310-b1c1-9c0eaab7f361.jpg",
     "alt": "Rust",
