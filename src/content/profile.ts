@@ -4,7 +4,7 @@ export const profile = {
   handle: 'khaleed.x',
   role: 'Software Engineer',
   company: 'khaleed-x Technology',
-  eyebrow: 'C# · .NET · TypeScript · Software Engineering',
+  eyebrow: 'Software Engineering 💭💻',
   intro:
   'I am a backend-focused Software Engineer whose strongest foundation is C# and the .NET ecosystem. I also work with TypeScript, JavaScript, PHP, and Python, applying sound engineering principles to APIs, databases, architecture, and dependable software systems. In my current work at Hosté, I lead backend engineering infrastructure built with TypeScript, while continuing to deepen my .NET expertise and broader engineering judgement.',
   cvPath: '/Khalid Oyekunle CV.pdf',
