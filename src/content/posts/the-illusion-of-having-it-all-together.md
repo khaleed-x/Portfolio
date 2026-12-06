@@ -9,10 +9,6 @@ draft: false
 
 There’s something interesting about the way people form opinions about others.
 
-
-![Describe the image](/posts/the-illusion-of-having-it-all-together/img-1796543836981.jpg)
-
-
 Sometimes, they don’t need to know your story. They don’t need to understand your background, your circumstances, or the things you’re currently dealing with. A few observations are enough. The way you dress, the way you speak, how you respond to certain situations, or even the confidence with which you express yourself.
 
 Before you know it, they’ve formed an impression of you.
