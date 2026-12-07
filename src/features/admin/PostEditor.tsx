@@ -66,6 +66,37 @@ export function PostEditor({ editSlug, onDone }: { editSlug: string | null; onDo
     if (!slugTouched && !isEdit) setSlug(slugify(v))
   }
 
+  const wrapSelection = (before: string, after = '', placeholder = 'text') => {
+    const el = bodyRef.current
+    if (!el) return
+    const start = el.selectionStart
+    const end = el.selectionEnd
+    const selected = body.slice(start, end) || placeholder
+    const next = body.slice(0, start) + before + selected + after + body.slice(end)
+    setBody(next)
+    requestAnimationFrame(() => {
+      el.focus()
+      el.setSelectionRange(start + before.length, start + before.length + selected.length)
+    })
+  }
+
+  const prefixLines = (prefix: string) => {
+    const el = bodyRef.current
+    if (!el) return
+    const start = el.selectionStart
+    const end = el.selectionEnd
+    const lineStart = body.lastIndexOf('\n', Math.max(0, start - 1)) + 1
+    const foundLineEnd = body.indexOf('\n', end)
+    const lineEnd = foundLineEnd === -1 ? body.length : foundLineEnd
+    const selected = body.slice(lineStart, lineEnd)
+    const formatted = selected.split('\n').map((line) => prefix + line).join('\n')
+    setBody(body.slice(0, lineStart) + formatted + body.slice(lineEnd))
+    requestAnimationFrame(() => {
+      el.focus()
+      el.setSelectionRange(lineStart, lineStart + formatted.length)
+    })
+  }
+
   const addImage = async (file: File, kind: 'cover' | 'inline') => {
     setError('')
     if (!slug) return setError('Add a title first. The image folder uses the slug.')
@@ -180,6 +211,16 @@ export function PostEditor({ editSlug, onDone }: { editSlug: string | null; onDo
                 <input hidden type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && addImage(e.target.files[0], 'inline')} />
               </label>
             </div>
+            <div className="ed-tools" role="toolbar" aria-label="Markdown formatting">
+              <button type="button" className="ad-chip-btn" onClick={() => prefixLines('## ')} title="Section heading">H2</button>
+              <button type="button" className="ad-chip-btn" onClick={() => wrapSelection('**', '**', 'bold text')} title="Bold">Bold</button>
+              <button type="button" className="ad-chip-btn" onClick={() => wrapSelection('*', '*', 'italic text')} title="Italic">Italic</button>
+              <button type="button" className="ad-chip-btn" onClick={() => wrapSelection('[', '](https://example.com)', 'link text')} title="Insert link">Link</button>
+              <button type="button" className="ad-chip-btn" onClick={() => prefixLines('- ')} title="Bulleted list">List</button>
+              <button type="button" className="ad-chip-btn" onClick={() => prefixLines('> ')} title="Blockquote">Quote</button>
+              <button type="button" className="ad-chip-btn" onClick={() => wrapSelection('`', '`', 'code')} title="Inline code">Code</button>
+            </div>
+            <p className="ed-help">Select text and use the buttons to format it. You can also write Markdown directly.</p>
             <textarea ref={bodyRef} className="ed-text" rows={18} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Write in Markdown…" />
           </section>
         </div>
