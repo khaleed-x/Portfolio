@@ -37,7 +37,7 @@ export function PostEditor({ editSlug, onDone }: { editSlug: string | null; onDo
 
   const isEdit = Boolean(editSlug)
   const slugLocked = isEdit || pending.length > 0
-  const words = body.trim() ? body.trim().split(/\\s+/).length : 0
+  const words = body.trim() ? body.trim().split(/\s+/).length : 0
 
   useEffect(() => {
     if (!editSlug) return
@@ -85,11 +85,11 @@ export function PostEditor({ editSlug, onDone }: { editSlug: string | null; onDo
     if (!el) return
     const start = el.selectionStart
     const end = el.selectionEnd
-    const lineStart = body.lastIndexOf('\\n', Math.max(0, start - 1)) + 1
-    const foundLineEnd = body.indexOf('\\n', end)
+    const lineStart = body.lastIndexOf('\n', Math.max(0, start - 1)) + 1
+    const foundLineEnd = body.indexOf('\n', end)
     const lineEnd = foundLineEnd === -1 ? body.length : foundLineEnd
     const selected = body.slice(lineStart, lineEnd)
-    const formatted = selected.split('\\n').map((line) => prefix + line).join('\\n')
+    const formatted = selected.split('\n').map((line) => prefix + line).join('\n')
     setBody(body.slice(0, lineStart) + formatted + body.slice(lineEnd))
     requestAnimationFrame(() => {
       el.focus()
@@ -110,7 +110,7 @@ export function PostEditor({ editSlug, onDone }: { editSlug: string | null; onDo
         setCoverUrl(item.url)
       } else {
         const at = bodyRef.current?.selectionStart ?? body.length
-        setBody(`${body.slice(0, at)}\\n\\n![Describe the image](${item.url})\\n\\n${body.slice(at)}`)
+        setBody(`${body.slice(0, at)}\n\n![Describe the image](${item.url})\n\n${body.slice(at)}`)
       }
     } catch (e) {
       setError((e as Error).message)
@@ -133,7 +133,7 @@ export function PostEditor({ editSlug, onDone }: { editSlug: string | null; onDo
         '---',
         `title: ${title.trim()}`,
         `date: ${date || new Date().toISOString().slice(0, 16)}`,
-        `summary: ${summary.replace(/\\s+/g, ' ').trim()}`,
+        `summary: ${summary.replace(/\s+/g, ' ').trim()}`,
         `tags: [${tagList.join(', ')}]`,
         coverUrl ? `image: ${coverUrl}` : null,
         `draft: ${draft}`,
@@ -141,7 +141,7 @@ export function PostEditor({ editSlug, onDone }: { editSlug: string | null; onDo
         '',
         body.trim(),
         '',
-      ].filter((l) => l !== null).join('\\n')
+      ].filter((l) => l !== null).join('\n')
       const { sha } = await publishPost({ slug, markdown, update: isEdit, images })
       setPublished({ sha, slug })
     } catch (e) {
